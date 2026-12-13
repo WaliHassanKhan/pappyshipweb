@@ -1,67 +1,243 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>App Onboarding</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PappyShip | Account Onboarding Status</title>
     <style>
+        :root {
+            --brand-red: #d32f2f;
+            --brand-red-gradient: linear-gradient(135deg, #e52d27 0%, #b31217 100%);
+            --brand-navy: #0f172a;
+            --brand-navy-light: #1e293b;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --text-muted: #64748b;
+            --bg-page: #f8fafc;
+            --bg-surface: #ffffff;
+            --border-color: #e2e8f0;
+            --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
+            --success-green: #10b981;
+            --success-green-bg: #ecfdf5;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
         body {
-            background-color: #f1f1f1;
-            font-family: Arial, sans-serif;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: var(--bg-page);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .card {
+            background-color: var(--bg-surface);
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+            padding: 44px 32px;
+            max-width: 480px;
+            width: 100%;
             text-align: center;
+            animation: card-appear 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .icon-wrapper {
+            width: 80px;
+            height: 80px;
+            background-color: var(--success-green-bg);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px auto;
+            border: 2px solid #a7f3d0;
+            animation: pulse-ring 2s infinite;
+        }
+
+        .icon-wrapper svg {
+            width: 44px;
+            height: 44px;
+            stroke: var(--success-green);
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--brand-navy);
+            background-color: #f1f5f9;
+            padding: 5px 14px;
+            border-radius: 9999px;
+            margin-bottom: 20px;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: var(--brand-blue);
         }
 
         h1 {
-            color: #333;
-            font-size: 36px;
-            margin-top: 100px;
-            opacity: 0;
-            animation: fade-in 1s ease-in-out forwards;
+            color: var(--brand-navy);
+            font-size: 26px;
+            font-weight: 700;
+            line-height: 1.3;
+            margin-bottom: 12px;
         }
 
-        p {
-            color: #666;
-            font-size: 18px;
-            transform: translateX(-100%);
-            animation: slide-in 1s ease-in-out forwards;
+        .lead-text {
+            color: var(--text-secondary);
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 24px;
         }
 
-        .dancing-cartoon {
-            animation: dance 2s infinite;
+        .instruction-box {
+            background-color: #f1f5f9;
+            border-radius: 12px;
+            padding: 18px 20px;
+            margin-bottom: 20px;
+            text-align: left;
+            border-left: 4px solid var(--brand-red);
         }
 
-        @keyframes fade-in {
+        .instruction-box h2 {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--brand-navy);
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .instruction-box p {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        .status-breakdown {
+            text-align: left;
+            background-color: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .status-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.4;
+        }
+
+        .status-item-icon {
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .status-item strong {
+            color: var(--brand-navy);
+        }
+
+        .note {
+            font-size: 13px;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        @keyframes card-appear {
             from {
                 opacity: 0;
+                transform: translateY(20px);
             }
             to {
                 opacity: 1;
+                transform: translateY(0);
             }
         }
 
-        @keyframes slide-in {
-            from {
-                transform: translateX(-100%);
-            }
-            to {
-                transform: translateX(0);
-            }
-        }
-
-        @keyframes dance {
-            0% {
-                transform: rotate(0deg);
+        @keyframes pulse-ring {
+            0%, 100% {
+                transform: scale(1);
             }
             50% {
-                transform: rotate(10deg);
-            }
-            100% {
-                transform: rotate(0deg);
+                transform: scale(1.05);
             }
         }
     </style>
 </head>
 <body>
-    <h1>Your provider account is onboarded</h1>
-    <p>Please return to the app.</p>
-    <p>If the onboarding was unsuccessful. Then you it will redirect you to the Stripe onboarding again again</p>
+    <main class="card">
+        <div class="status-badge">
+            <span class="status-dot"></span>
+            PappyShip Provider Setup
+        </div>
+
+        <div class="icon-wrapper" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+        </div>
+
+        <h1>Ready to Return to App</h1>
+        
+        <p class="lead-text">
+            Please return to PappyShip to continue your provider setup.
+        </p>
+
+        <div class="instruction-box">
+            <h2>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+                Next Step
+            </h2>
+            <p>
+                Tap the <strong>✕ (Close)</strong> button in the top corner of your screen to return to the app.
+            </p>
+        </div>
+
+        <div class="status-breakdown">
+            <div class="status-item">
+                <span class="status-item-icon">✓</span>
+                <div>
+                    <strong>Completed onboarding?</strong> The app will automatically verify your account and take you to your services.
+                </div>
+            </div>
+            <div class="status-item">
+                <span class="status-item-icon">•</span>
+                <div>
+                    <strong>Didn't finish or left early?</strong> You can tap <em>"Get Onboarded With Stripe"</em> anytime in the app to pick up right where you left off.
+                </div>
+            </div>
+        </div>
+
+        <p class="note">
+            Your progress is securely saved with Stripe and PappyShip.
+        </p>
+    </main>
 </body>
 </html>
+
